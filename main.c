@@ -14,10 +14,11 @@
 #include "libft.h"
 #include <sys/wait.h>
 #include <fcntl.h>
+#include <stdio.h>
 
 void error(void)
 {
-    ft_printf("Error\n");
+    perror("pipex");
     exit(1);
 }
 
@@ -28,7 +29,7 @@ void init_pipe(t_pipex *pipex, char **argv, char **env)
         error();
     pipex->cmd1 = ft_split(argv[2], ' ');
     pipex->cmd2 = ft_split(argv[3], ' ');
-    pipex->outfile = open(argv[4], O_WRONLY);
+    pipex->outfile = open(argv[4], O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (pipex->outfile == -1)
         error();
     pipex->env = env;
@@ -76,35 +77,43 @@ char *where_command_in_path(t_pipex *pipex, int flag)
     return (NULL);
 }
 
-int execve_start_baby(t_pipex *pipex)
+int execve_start_cmd1(t_pipex *pipex)
 {
-    ft_printf("아가 pid %d\n", pipex->pid);
     if (close(pipex->fildes[READ]) == -1)
         error();
     pipex->path = where_command_in_path(pipex, 1);
     if (pipex->path == NULL)
+    {
+        ft_putstr_fd("pipex: command not found: ", STDERR);
+        ft_putstr_fd(pipex->cmd1[0], STDERR);
+        ft_putchar_fd('\n', STDERR);
+        exit(1);
+    }
+    if (dup2(pipex->fildes[WRITE], STDOUT) == -1)
         error();
-    if (dup2(pipex->fildes[WRITE], 1) == -1)
-        error();
-    if (dup2(pipex->infile, 0) == -1)
+    if (dup2(pipex->infile, STDIN) == -1)
         error();
     if (execve(pipex->path, pipex->cmd1, pipex->env) == -1)
         error();
     return (0);
 }
 
-int execve_start_parents(t_pipex *pipex)
+int execve_start_cmd2(t_pipex *pipex)
 {
-    ft_printf("부모 pid %d\n", pipex->pid);
     if (close(pipex->fildes[WRITE]) == -1)
         error();
-    if (dup2(pipex->fildes[READ], 0) == -1)
+    if (dup2(pipex->fildes[READ], STDIN) == -1)
         error();
-    if (dup2(pipex->outfile, 1) == -1)
+    if (dup2(pipex->outfile, STDOUT) == -1)
         error();
     pipex->path = where_command_in_path(pipex, 2);
     if (pipex->path == NULL)
-        error();
+    {
+        ft_putstr_fd("pipex: command not found: ", STDERR);
+        ft_putstr_fd(pipex->cmd2[0], STDERR);
+        ft_putchar_fd('\n', STDERR);
+        exit(1);
+    }
     if (execve(pipex->path, pipex->cmd2, pipex->env) == -1)
         error();
     return (0);
@@ -116,9 +125,12 @@ int main(int argc, char **argv, char **env)
     int path_idx;
     int stat_loc;
 
-    init_pipe(&pipex, argv, env);
     if (argc != 5)
-        error();
+    {
+        ft_putstr_fd("pipex: input error\n", STDERR);
+        exit (1);
+    }
+    init_pipe(&pipex, argv, env);
     if (pipe(pipex.fildes) == -1)
         error();
     path_idx = check_path(&pipex);
@@ -127,12 +139,24 @@ int main(int argc, char **argv, char **env)
     pipex.env = ft_split(&pipex.env[path_idx][5], ':');
     pipex.pid = fork();
     if (pipex.pid == -1)
-        error();;
+        error();
     if (pipex.pid == 0)
-        execve_start_baby(&pipex);
+        execve_start_cmd1(&pipex);
     else
     {
-        pipex.pid = wait(&stat_loc);
-        execve_start_parents(&pipex);
+        pipex.pid = fork();
+        if (pipex.pid == -1)
+            error();
+        if (pipex.pid == 0)
+            execve_start_cmd2(&pipex);
+        else
+        {
+            waitpid(0, &stat_loc, 0);
+            ft_printf("test\n");
+            ft_printf("test\n");
+            ft_printf("test\n");
+            ft_printf("test\n");
+        }
     }
+    return (0);
 }
