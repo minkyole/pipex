@@ -15,7 +15,7 @@ CFLAGS = -Wall -Wextra -Werror
 NAME = pipex
 LIBFT = ./libft/libft.a
 LIBFT_DIR = libft
-SRCS = main.c
+SRCS = main.c pipe_util.c
 OBJS = $(SRCS:.c=.o)
 
 .PHONY : clean fclean re all bonus
