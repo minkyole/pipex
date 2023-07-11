@@ -13,7 +13,7 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 NAME = pipex
-LIBFT = ./libft/libft.a
+LIBFT = ../libft/libft.a
 LIBFT_DIR = libft
 SRCS = main.c pipe_util.c
 OBJS = $(SRCS:.c=.o)
