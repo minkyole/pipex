@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+         #
+#    By: minkyole <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2023/05/31 17:14:44 by minkyole          #+#    #+#              #
-#    Updated: 2023/05/31 17:14:45 by minkyole         ###   ########.fr        #
+#    Created: 2023/07/12 03:16:10 by minkyole          #+#    #+#              #
+#    Updated: 2023/07/12 03:16:12 by minkyole         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,8 +14,8 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 NAME = pipex
 LIBFT = ../libft/libft.a
-LIBFT_DIR = libft
-SRCS = main.c pipe_util.c
+LIBFT_DIR = ../libft
+SRCS = main_bonus.c pipex_util_bonus.c pipex_util2_bonus.c fork.c
 OBJS = $(SRCS:.c=.o)
 
 .PHONY : clean fclean re all bonus

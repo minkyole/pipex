@@ -1,37 +1,57 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pipe_util.c                                        :+:      :+:    :+:   */
+/*   pipex_util_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: minkyole <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/07/11 19:55:03 by minkyole          #+#    #+#             */
-/*   Updated: 2023/07/11 19:55:04 by minkyole         ###   ########.fr       */
+/*   Created: 2023/07/12 03:14:26 by minkyole          #+#    #+#             */
+/*   Updated: 2023/07/12 03:14:33 by minkyole         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "pipex.h"
+#include "pipex_bonus.h"
 #include <fcntl.h>
 #include <stdio.h>
 
-void	error(void)
+void	error(int flag, t_pipex *pipex)
 {
-	perror ("pipex");
-	exit (1);
+	if (flag == 0)
+	{
+		perror ("pipex");
+		exit (1);
+	}
+	else
+	{
+		ft_putstr_fd("pipex: ", STDERR);
+		ft_putstr_fd(pipex->argv[flag], STDERR);
+		ft_putstr_fd(": ", STDERR);
+		perror (NULL);
+		exit (1);
+	}
 }
 
-void	init_pipe(t_pipex *pipex, char **argv, char **env)
+void	init_pipex(t_pipex *pipex, char **env, int flag)
 {
-	pipex->infile = open(argv[1], O_RDONLY);
-	if (pipex->infile == -1)
-		error();
-	pipex->cmd1 = ft_split(argv[2], ' ');
-	pipex->cmd2 = ft_split(argv[3], ' ');
-	pipex->outfile = open(argv[4], O_WRONLY | O_CREAT | O_TRUNC, 0644);
-	if (pipex->outfile == -1)
-		error();
-	pipex->env = env;
+	if (flag == 1)
+	{
+		pipex->infile = open(pipex->argv[1], O_RDONLY);
+		if (pipex->infile == -1)
+			error(1, pipex);
+	}
+	else if (flag == 2)
+	{
+		pipex->outfile = open(pipex->argv[pipex->pipe_num + 3], \
+		O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		if (pipex->outfile == -1)
+			error(4, pipex);
+	}
+	else
+	{
+		pipex->cmd = ft_split(pipex->argv[pipex->num + 2], ' ');
+		pipex->env = env;
+	}
 }
 
 int	check_path(t_pipex *pipex)
@@ -54,7 +74,7 @@ int	check_path(t_pipex *pipex)
 	return (-1);
 }
 
-char	*where_command_in_path(t_pipex *pipex, int flag)
+char	*where_command_in_path(t_pipex *pipex)
 {
 	int		i;
 	char	*path_temp;
@@ -64,10 +84,7 @@ char	*where_command_in_path(t_pipex *pipex, int flag)
 	while (pipex->env[i])
 	{
 		path_temp = ft_strjoin(pipex->env[i], "/");
-		if (flag == 1)
-			path_temp2 = ft_strjoin(path_temp, pipex->cmd1[0]);
-		else
-			path_temp2 = ft_strjoin(path_temp, pipex->cmd2[0]);
+		path_temp2 = ft_strjoin(path_temp, pipex->cmd[0]);
 		free(path_temp);
 		if (access(path_temp2, F_OK) == 0)
 			return (path_temp2);
@@ -75,4 +92,18 @@ char	*where_command_in_path(t_pipex *pipex, int flag)
 		i++;
 	}
 	return (NULL);
+}
+
+void	free_pipex(t_pipex *pipex)
+{
+	int	i;
+
+	i = -1;
+	while (pipex->cmd[++i])
+		free(pipex->cmd[i]);
+	i = -1;
+	while (pipex->env[++i])
+		free(pipex->env[i]);
+	free(pipex->cmd);
+	free(pipex->env);
 }

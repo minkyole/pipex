@@ -20,9 +20,9 @@ int	execve_start_cmd1(t_pipex *pipex, char **env)
 	pipex->path = where_command_in_path(pipex, 1);
 	if (pipex->path == NULL)
 	{
-		ft_putstr_fd("pipex: command not found: ", STDERR);
+		ft_putstr_fd("pipex: ", STDERR);
 		ft_putstr_fd(pipex->cmd1[0], STDERR);
-		ft_putchar_fd('\n', STDERR);
+		ft_putstr_fd(": command not found\n", STDERR);
 		exit(1);
 	}
 	if (close(pipex->fildes[READ]) == -1)
@@ -48,9 +48,9 @@ int	execve_start_cmd2(t_pipex *pipex, char **env)
 	pipex->path = where_command_in_path(pipex, 2);
 	if (pipex->path == NULL)
 	{
-		ft_putstr_fd("pipex: command not found: ", STDERR);
+		ft_putstr_fd("pipex: ", STDERR);
 		ft_putstr_fd(pipex->cmd2[0], STDERR);
-		ft_putchar_fd('\n', STDERR);
+		ft_putstr_fd(": command not found\n", STDERR);
 		exit(1);
 	}
 	if (execve(pipex->path, pipex->cmd2, env) == -1)

@@ -1,104 +1,75 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: minkyole <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/07/10 20:29:21 by minkyole          #+#    #+#             */
-/*   Updated: 2023/07/10 20:29:22 by minkyole         ###   ########.fr       */
+/*   Created: 2023/07/12 03:13:33 by minkyole          #+#    #+#             */
+/*   Updated: 2023/07/12 03:13:35 by minkyole         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pipex.h"
+#include "pipex_bonus.h"
 #include "libft.h"
 #include <sys/wait.h>
 
-int	execve_start_cmd1(t_pipex *pipex, char **env)
-{
-	if (close(pipex->fildes[READ]) == -1)
-		error();
-	pipex->path = where_command_in_path(pipex, 1);
-	if (pipex->path == NULL)
-	{
-		ft_putstr_fd("pipex: command not found: ", STDERR);
-		ft_putstr_fd(pipex->cmd1[0], STDERR);
-		ft_putchar_fd('\n', STDERR);
-		exit(1);
-	}
-	if (dup2(pipex->fildes[WRITE], STDOUT) == -1)
-		error();
-	if (dup2(pipex->infile, STDIN) == -1)
-		error();
-	if (execve(pipex->path, pipex->cmd1, env) == -1)
-		error();
-	return (0);
-}
-
-int	execve_start_cmd2(t_pipex *pipex, char **env)
-{
-	if (close(pipex->fildes[WRITE]) == -1)
-		error();
-	if (dup2(pipex->fildes[READ], STDIN) == -1)
-		error();
-	if (dup2(pipex->outfile, STDOUT) == -1)
-		error();
-	pipex->path = where_command_in_path(pipex, 2);
-	if (pipex->path == NULL)
-	{
-		ft_putstr_fd("pipex: command not found: ", STDERR);
-		ft_putstr_fd(pipex->cmd2[0], STDERR);
-		ft_putchar_fd('\n', STDERR);
-		exit(1);
-	}
-	if (execve(pipex->path, pipex->cmd2, env) == -1)
-		error();
-	return (0);
-}
-
-void	fork_process(t_pipex *pipex, char **env)
-{
-	int	stat_loc;
-
-	pipex->pid1 = fork();
-	if (pipex->pid1 == -1)
-		error();
-	if (pipex->pid1 == 0)
-		execve_start_cmd1(pipex, env);
-	else
-	{
-		pipex->pid2 = fork();
-		if (pipex->pid2 == -1)
-			error();
-		if (pipex->pid2 == 0)
-			execve_start_cmd2(pipex, env);
-		else
-		{
-			close(pipex->fildes[READ]);
-			close(pipex->fildes[WRITE]);
-			wait(&stat_loc);
-			wait(&stat_loc);
-		}
-	}
-}
-
-int	main(int argc, char **argv, char **env)
+int hear_doc_start(int argc, char **argv, char **env)
 {
 	t_pipex	pipex;
-	int		path_idx;
+	int		stat_loc;
 
-	if (argc != 5)
+	if (argc < 6)
 	{
 		ft_putstr_fd("pipex: input error\n", STDERR);
 		exit (1);
 	}
-	init_pipe(&pipex, argv, env);
-	if (pipe(pipex.fildes) == -1)
-		error();
-	path_idx = check_path(&pipex);
-	if (path_idx == -1)
-		error();
-	pipex.env = ft_split(&pipex.env[path_idx][5], ':');
-	fork_process(&pipex, env);
+	pipex.argv = argv;
+	pipex.pipe_num = argc - 5;
+	init_pipe(&pipex);
+	pipex.pid1 = fork();
+	if (pipex.pid1 == -1)
+		error(0, NULL);
+	if (pipex.pid1 != 0)
+	{
+		close_pipe(&pipex, -1);
+		while (++pipex.num <= pipex.pipe_num)
+			wait(&stat_loc);
+	}
+	else
+		fork_start(&pipex, env);
+	return (0);
+}
+
+//     ./pipex here_doc LIMITER cmd cmd1 file
+//     cmd << LIMITER | cmd1 >> file
+
+int	main(int argc, char **argv, char **env)
+{
+	t_pipex	pipex;
+	int		stat_loc;
+
+	pipex.num = -1;
+	if (ft_strncmp(argv[1], "hear_doc", 9) == 0)
+		hear_doc_start(argc, argv, env);
+	if (argc < 5)
+	{
+		ft_putstr_fd("pipex: input error\n", STDERR);
+		exit (1);
+	}
+	pipex.argv = argv;
+	pipex.pipe_num = argc - 4;
+	init_pipe(&pipex);
+	pipex.pid1 = fork();
+	if (pipex.pid1 == -1)
+		error(0, NULL);
+	if (pipex.pid1 != 0)
+	{
+		close_pipe(&pipex, -1);
+		while (++pipex.num <= pipex.pipe_num)
+			wait(&stat_loc);
+	}
+	else
+		fork_start(&pipex, env);
 	return (0);
 }
