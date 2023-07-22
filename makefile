@@ -12,17 +12,19 @@
 
 MANDATORY_DIR = mandatory
 BONUS_DIR = bonus
-NAME = /pipex
+NAME = pipex
 
 .PHONY : clean fclean re all bonus
 
 $(NAME):
+	rm -f $(NAME)
 	make -C $(MANDATORY_DIR) all
-	cp $(MANDATORY_DIR)$(NAME) ./
+	cp $(MANDATORY_DIR)/$(NAME) ./
 
 bonus:
+	rm -f $(NAME)
 	make -C $(BONUS_DIR) all
-	cp $(BONUS_DIR)$(NAME) ./
+	cp $(BONUS_DIR)/$(NAME) ./
 
 clean:
 	make -C $(MANDATORY_DIR) fclean
