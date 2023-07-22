@@ -16,9 +16,9 @@
 
 void	here_doc_input(t_pipex *pipex)
 {
-	char *buf;
+	char	*buf;
 
-	while(1)
+	while (1)
 	{
 		buf = get_next_line(STDIN);
 		if (ft_strncmp(pipex->argv[2], buf, \
@@ -26,23 +26,28 @@ void	here_doc_input(t_pipex *pipex)
 		buf[ft_strlen(pipex->argv[2])] == '\n')
 			break ;
 		ft_putstr_fd(buf, pipex->fildes[0][WRITE]);
-
+		free(buf);
 	}
+	pipex->num = 0;
 }
 
-int here_doc_start(int argc, char **argv, char **env)
+void	pipex_init(t_pipex *pipex, char **argv, int argc)
 {
-	t_pipex	pipex;
-	int		stat_loc;
-
-	if (argc < 6)
+	pipex->num = -1;
+	pipex->argv = argv;
+	if (argc < 5 || (argc < 6 && ft_strncmp(argv[1], "here_doc", 9) == 0))
 	{
 		ft_putstr_fd("pipex: input error\n", STDERR);
 		exit (1);
 	}
-	pipex.hear_doc = 1;
-	pipex.argv = argv;
-	pipex.pipe_num = argc - 4;
+	pipex->pipe_num = argc - 4;
+}
+
+int	main(int argc, char **argv, char **env)
+{
+	t_pipex	pipex;
+
+	pipex_init(&pipex, argv, argc);
 	init_pipe(&pipex);
 	pipex.pid1 = fork();
 	if (pipex.pid1 == -1)
@@ -50,52 +55,14 @@ int here_doc_start(int argc, char **argv, char **env)
 	if (pipex.pid1 != 0)
 	{
 		close_pipe(&pipex, -1);
-		wait(&stat_loc);
-		while (++pipex.num + 1 < pipex.pipe_num)
-			wait(&stat_loc);
+		while (++pipex.num <= pipex.pipe_num)
+			wait(&pipex.stat_loc);
 	}
 	else
 	{
-		here_doc_input(&pipex);
+		if (ft_strncmp(argv[1], "here_doc", 9) == 0)
+			here_doc_input(&pipex);
 		fork_start(&pipex, env);
-	}
-
-	return (0);
-}
-
-//     ./pipex here_doc LIMITER cmd cmd1 file
-//     cmd << LIMITER | cmd1 >> file
-
-int	main(int argc, char **argv, char **env)
-{
-	t_pipex	pipex;
-	int		stat_loc;
-
-	pipex.num = -1;
-	pipex.hear_doc = 0;
-	if (ft_strncmp(argv[1], "here_doc", 9) == 0)
-		here_doc_start(argc, argv, env);
-	else
-	{
-		if (argc < 5)
-		{
-			ft_putstr_fd("pipex: input error\n", STDERR);
-			exit (1);
-		}
-		pipex.argv = argv;
-		pipex.pipe_num = argc - 4;
-		init_pipe(&pipex);
-		pipex.pid1 = fork();
-		if (pipex.pid1 == -1)
-			error(0, NULL);
-		if (pipex.pid1 != 0)
-		{
-			close_pipe(&pipex, -1);
-			while (++pipex.num <= pipex.pipe_num)
-				wait(&stat_loc);
-		}
-		else
-			fork_start(&pipex, env);
 	}
 	return (0);
 }

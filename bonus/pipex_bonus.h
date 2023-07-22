@@ -32,7 +32,7 @@ typedef struct s_pipex
 	pid_t	pid1;
 	pid_t	pid2;
 	int		num;
-	int		hear_doc;
+	int		stat_loc;
 }	t_pipex;
 
 int		execve_start_first(t_pipex *pipex, char **env);

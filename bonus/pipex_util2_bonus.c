@@ -56,5 +56,4 @@ void	init_pipe(t_pipex *pipex)
 		if (pipe(pipex->fildes[i]) == -1)
 			error(0, NULL);
 	}
-	i = -1;
 }
