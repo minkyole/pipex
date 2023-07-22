@@ -38,4 +38,5 @@ re:
 	$(MAKE) fclean
 	$(MAKE) all
 
-all: $(NAME)
+all: 
+	$(MAKE) main
