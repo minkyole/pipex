@@ -1,11 +1,36 @@
 total 128
 -rw-r--r--    1 minkyole  2023_seoul    303 Jul 20 19:09 README.md
--rw-r--r--    1 minkyole  2023_seoul      0 Jul 22 23:27 asda
-drwxr-xr-x   13 minkyole  2023_seoul    442 Jul 23 01:21 bonus
+drwxr-xr-x   13 minkyole  2023_seoul    442 Jul 23 01:25 bonus
 -rw-r--r--    1 minkyole  2023_seoul     40 Jul 22 20:54 infile
-drwxr-xr-x  145 minkyole  2023_seoul   4930 Jul 22 23:20 libft
+drwxr-xr-x  145 minkyole  2023_seoul   4930 Jul 23 01:25 libft
 -rw-r--r--    1 minkyole  2023_seoul   1303 Jul 22 23:10 makefile
-drwxr-xr-x   10 minkyole  2023_seoul    340 Jul 22 23:28 mandatory
--rw-r--r--    1 minkyole  2023_seoul      0 Jul 23 01:21 outfile
--rwxr-xr-x    1 minkyole  2023_seoul  51744 Jul 23 01:21 pipex
-       9
+drwxr-xr-x    7 minkyole  2023_seoul    238 Jul 23 01:22 mandatory
+-rw-r--r--    1 minkyole  2023_seoul      0 Jul 23 01:28 outfile
+-rwxr-xr-x    1 minkyole  2023_seoul  51704 Jul 23 01:25 pipex
+total 136
+-rw-r--r--    1 minkyole  2023_seoul    303 Jul 20 19:09 README.md
+drwxr-xr-x   13 minkyole  2023_seoul    442 Jul 23 01:25 bonus
+-rw-r--r--    1 minkyole  2023_seoul     40 Jul 22 20:54 infile
+drwxr-xr-x  145 minkyole  2023_seoul   4930 Jul 23 01:25 libft
+-rw-r--r--    1 minkyole  2023_seoul   1303 Jul 22 23:10 makefile
+drwxr-xr-x    7 minkyole  2023_seoul    238 Jul 23 01:22 mandatory
+-rw-r--r--    1 minkyole  2023_seoul    528 Jul 23 01:28 outfile
+-rwxr-xr-x    1 minkyole  2023_seoul  51704 Jul 23 01:25 pipex
+total 136
+-rw-r--r--    1 minkyole  2023_seoul    303 Jul 20 19:09 README.md
+drwxr-xr-x   13 minkyole  2023_seoul    442 Jul 23 01:30 bonus
+-rw-r--r--    1 minkyole  2023_seoul     40 Jul 22 20:54 infile
+drwxr-xr-x  145 minkyole  2023_seoul   4930 Jul 23 01:25 libft
+-rw-r--r--    1 minkyole  2023_seoul   1303 Jul 22 23:10 makefile
+drwxr-xr-x    7 minkyole  2023_seoul    238 Jul 23 01:22 mandatory
+-rw-r--r--    1 minkyole  2023_seoul   1056 Jul 23 01:29 outfile
+-rwxr-xr-x    1 minkyole  2023_seoul  52512 Jul 23 01:30 pipex
+total 136
+-rw-r--r--    1 minkyole  2023_seoul    303 Jul 20 19:09 README.md
+drwxr-xr-x   13 minkyole  2023_seoul    442 Jul 23 01:30 bonus
+-rw-r--r--    1 minkyole  2023_seoul     40 Jul 22 20:54 infile
+drwxr-xr-x  145 minkyole  2023_seoul   4930 Jul 23 01:25 libft
+-rw-r--r--    1 minkyole  2023_seoul   1303 Jul 22 23:10 makefile
+drwxr-xr-x    7 minkyole  2023_seoul    238 Jul 23 01:22 mandatory
+-rw-r--r--    1 minkyole  2023_seoul   1584 Jul 23 01:30 outfile
+-rwxr-xr-x    1 minkyole  2023_seoul  52512 Jul 23 01:30 pipex
