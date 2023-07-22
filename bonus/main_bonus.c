@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/07/12 03:13:33 by minkyole          #+#    #+#             */
-/*   Updated: 2023/07/12 03:13:35 by minkyole         ###   ########.fr       */
+/*   Created: 2023/07/22 22:46:50 by minkyole          #+#    #+#             */
+/*   Updated: 2023/07/22 22:46:52 by minkyole         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,18 +29,20 @@ void	here_doc_input(t_pipex *pipex)
 		free(buf);
 	}
 	pipex->num = 0;
+	pipex->here_doc = 1;
 }
 
 void	pipex_init(t_pipex *pipex, char **argv, int argc)
 {
-	pipex->num = -1;
-	pipex->argv = argv;
 	if (argc < 5 || (argc < 6 && ft_strncmp(argv[1], "here_doc", 9) == 0))
 	{
 		ft_putstr_fd("pipex: input error\n", STDERR);
 		exit (1);
 	}
+	pipex->num = -1;
+	pipex->argv = argv;
 	pipex->pipe_num = argc - 4;
+	pipex->here_doc = 0;
 }
 
 int	main(int argc, char **argv, char **env)

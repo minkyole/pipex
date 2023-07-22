@@ -16,7 +16,7 @@ NAME = pipex
 
 .PHONY : clean fclean re all bonus
 
-$(NAME):
+main:
 	rm -f $(NAME)
 	make -C $(MANDATORY_DIR) all
 	cp $(MANDATORY_DIR)/$(NAME) ./

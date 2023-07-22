@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pipex_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/07/12 03:15:54 by minkyole          #+#    #+#             */
-/*   Updated: 2023/07/12 03:15:56 by minkyole         ###   ########.fr       */
+/*   Created: 2023/07/22 22:47:42 by minkyole          #+#    #+#             */
+/*   Updated: 2023/07/22 22:47:46 by minkyole         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ typedef struct s_pipex
 	pid_t	pid2;
 	int		num;
 	int		stat_loc;
+	int		here_doc;
 }	t_pipex;
 
 int		execve_start_first(t_pipex *pipex, char **env);

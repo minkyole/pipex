@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pipex_util_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: minkyole <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/07/12 03:14:26 by minkyole          #+#    #+#             */
-/*   Updated: 2023/07/12 03:14:33 by minkyole         ###   ########.fr       */
+/*   Created: 2023/07/22 22:47:09 by minkyole          #+#    #+#             */
+/*   Updated: 2023/07/22 22:47:11 by minkyole         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,14 @@ void	init_pipex(t_pipex *pipex, char **env, int flag)
 		if (pipex->infile == -1)
 			error(1, pipex);
 	}
-	else if (flag == 2)
+	else if (flag == 2 && pipex->here_doc == 1)
+	{
+		pipex->outfile = open(pipex->argv[pipex->pipe_num + 3], \
+		O_WRONLY | O_CREAT | O_APPEND, 0644);
+		if (pipex->outfile == -1)
+			error(4, pipex);
+	}
+	else if (flag == 2 && pipex->here_doc == 0)
 	{
 		pipex->outfile = open(pipex->argv[pipex->pipe_num + 3], \
 		O_WRONLY | O_CREAT | O_TRUNC, 0644);
