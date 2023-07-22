@@ -32,7 +32,7 @@ void	error(int flag, t_pipex *pipex)
 	}
 }
 
-void	init_pipex(t_pipex *pipex, char **env, int flag)
+void	init_pipex(t_pipex *pipex, int flag)
 {
 	if (flag == 1)
 	{
@@ -53,11 +53,6 @@ void	init_pipex(t_pipex *pipex, char **env, int flag)
 		O_WRONLY | O_CREAT | O_TRUNC, 0644);
 		if (pipex->outfile == -1)
 			error(4, pipex);
-	}
-	else
-	{
-		pipex->cmd = ft_split(pipex->argv[pipex->num + 2], ' ');
-		pipex->env = env;
 	}
 }
 
@@ -91,7 +86,11 @@ char	*where_command_in_path(t_pipex *pipex)
 	while (pipex->env[i])
 	{
 		path_temp = ft_strjoin(pipex->env[i], "/");
+		if (path_temp == NULL)
+			error(0, NULL);
 		path_temp2 = ft_strjoin(path_temp, pipex->cmd[0]);
+		if (path_temp2 == NULL)
+			error(0, NULL);
 		free(path_temp);
 		if (access(path_temp2, F_OK) == 0)
 			return (path_temp2);

@@ -16,7 +16,7 @@
 
 int	execve_start_first(t_pipex *pipex, char **env)
 {
-	init_pipex(pipex, env, 1);
+	init_pipex(pipex, 1);
 	close_pipe(pipex, pipex->num);
 	pipex->path = where_command_in_path(pipex);
 	if (pipex->path == NULL)
@@ -37,7 +37,7 @@ int	execve_start_first(t_pipex *pipex, char **env)
 
 int	execve_start_last(t_pipex *pipex, char **env)
 {
-	init_pipex(pipex, env, 2);
+	init_pipex(pipex, 2);
 	close_pipe(pipex, pipex->num);
 	pipex->path = where_command_in_path(pipex);
 	if (pipex->path == NULL)
@@ -80,11 +80,16 @@ void	fork_process(t_pipex *pipex, char **env)
 {
 	int	path_idx;
 
-	init_pipex(pipex, env, 0);
+	pipex->cmd = ft_split(pipex->argv[pipex->num + 2], ' ');
+	if (pipex->cmd == NULL)
+		error(0, NULL);
+	pipex->env = env;
 	path_idx = check_path(pipex);
+	pipex->env = ft_split(&env[path_idx][5], ':');
+	if (pipex->env == NULL)
+		error(0, NULL);
 	if (path_idx == -1)
 		error(0, NULL);
-	pipex->env = ft_split(&pipex->env[path_idx][5], ':');
 	if (pipex->num == 0)
 		execve_start_first(pipex, env);
 	else if (pipex->num == pipex->pipe_num)

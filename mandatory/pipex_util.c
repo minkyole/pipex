@@ -49,7 +49,11 @@ void	init_pipe(t_pipex *pipex, char **argv, char **env, int flag)
 	else
 	{
 		pipex->cmd1 = ft_split(argv[2], ' ');
+		if (pipex->cmd1 == NULL)
+			error(0, NULL);
 		pipex->cmd2 = ft_split(argv[3], ' ');
+		if (pipex->cmd2 == NULL)
+			error(0, NULL);
 		pipex->env = env;
 		pipex->argv = argv;
 	}
@@ -85,10 +89,14 @@ char	*where_command_in_path(t_pipex *pipex, int flag)
 	while (pipex->env[i])
 	{
 		path_temp = ft_strjoin(pipex->env[i], "/");
+		if (path_temp == NULL)
+			error(0, NULL);
 		if (flag == 1)
 			path_temp2 = ft_strjoin(path_temp, pipex->cmd1[0]);
 		else
 			path_temp2 = ft_strjoin(path_temp, pipex->cmd2[0]);
+		if (path_temp2 == NULL)
+			error(0, NULL);
 		free(path_temp);
 		if (access(path_temp2, F_OK) == 0)
 			return (path_temp2);

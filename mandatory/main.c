@@ -101,6 +101,8 @@ int	main(int argc, char **argv, char **env)
 	if (path_idx == -1)
 		error(0, NULL);
 	pipex.env = ft_split(&pipex.env[path_idx][5], ':');
+	if (pipex.env == NULL)
+		error(0, NULL);
 	fork_process(&pipex, env);
 	free_pipex(&pipex);
 	return (0);

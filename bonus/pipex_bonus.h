@@ -40,7 +40,7 @@ int		execve_start_first(t_pipex *pipex, char **env);
 int		execve_start_last(t_pipex *pipex, char **env);
 int		execve_start_cmd(t_pipex *pipex, char **env);
 int		main(int argc, char **argv, char **env);
-void	init_pipex(t_pipex *pipex, char **env, int flag);
+void	init_pipex(t_pipex *pipex, int flag);
 void	error(int flag, t_pipex *pipex);
 int		check_path(t_pipex *pipex);
 char	*where_command_in_path(t_pipex *pipex);

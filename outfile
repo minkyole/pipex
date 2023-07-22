@@ -1,3 +1,11 @@
-a1sklfjsdlfk
-sjkfdsfjlsdk
-akdjalsda1sjd
+total 128
+-rw-r--r--    1 minkyole  2023_seoul    303 Jul 20 19:09 README.md
+-rw-r--r--    1 minkyole  2023_seoul      0 Jul 22 23:27 asda
+drwxr-xr-x   13 minkyole  2023_seoul    442 Jul 23 01:21 bonus
+-rw-r--r--    1 minkyole  2023_seoul     40 Jul 22 20:54 infile
+drwxr-xr-x  145 minkyole  2023_seoul   4930 Jul 22 23:20 libft
+-rw-r--r--    1 minkyole  2023_seoul   1303 Jul 22 23:10 makefile
+drwxr-xr-x   10 minkyole  2023_seoul    340 Jul 22 23:28 mandatory
+-rw-r--r--    1 minkyole  2023_seoul      0 Jul 23 01:21 outfile
+-rwxr-xr-x    1 minkyole  2023_seoul  51744 Jul 23 01:21 pipex
+       9
