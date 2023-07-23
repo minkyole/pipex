@@ -22,6 +22,8 @@ void	here_doc_input(t_pipex *pipex)
 	{
 		ft_printf ("> ");
 		buf = get_next_line(STDIN);
+		if (buf == NULL)
+			exit(1);
 		if (ft_strncmp(pipex->argv[2], buf, \
 		(unsigned int)ft_strlen(pipex->argv[2])) == 0 && \
 		buf[ft_strlen(pipex->argv[2])] == '\n')
