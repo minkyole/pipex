@@ -97,16 +97,3 @@ void	fork_process(t_pipex *pipex, char **env)
 	else
 		execve_start_cmd(pipex, env);
 }
-
-void	fork_start(t_pipex *pipex, char **env)
-{
-	while (++pipex->num < pipex->pipe_num)
-	{
-		pipex->pid2 = fork();
-		if (pipex->pid2 == -1)
-			error(0, NULL);
-		if (pipex->pid2 == 0)
-			fork_process(pipex, env);
-	}
-	fork_process(pipex, env);
-}

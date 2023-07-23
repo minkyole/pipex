@@ -52,20 +52,18 @@ int	main(int argc, char **argv, char **env)
 
 	pipex_init(&pipex, argv, argc);
 	init_pipe(&pipex);
-	pipex.pid1 = fork();
-	if (pipex.pid1 == -1)
-		error(0, NULL);
-	if (pipex.pid1 != 0)
+	if (ft_strncmp(argv[1], "here_doc", 9) == 0)
+		here_doc_input(&pipex);
+	while (++pipex.num <= pipex.pipe_num)
 	{
-		close_pipe(&pipex, -1);
-		while (++pipex.num <= pipex.pipe_num)
-			wait(&pipex.stat_loc);
+		pipex.pid2 = fork();
+		if (pipex.pid2 == -1)
+			error(0, NULL);
+		if (pipex.pid2 == 0)
+			fork_process(&pipex, env);
 	}
-	else
-	{
-		if (ft_strncmp(argv[1], "here_doc", 9) == 0)
-			here_doc_input(&pipex);
-		fork_start(&pipex, env);
-	}
+	close_pipe(&pipex, -1);
+	while (wait(&pipex.stat_loc) != -1)
+		;
 	return (0);
 }
