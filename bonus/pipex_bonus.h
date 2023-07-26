@@ -45,7 +45,7 @@ void	error(int flag, t_pipex *pipex);
 int		check_path(t_pipex *pipex);
 char	*where_command_in_path(t_pipex *pipex);
 void	fork_process(t_pipex *pipex, char **env);
-void	free_pipex(t_pipex *pipex);
+void	free_pipe(t_pipex *pipex);
 void	close_pipe(t_pipex *pipex, int flag);
 void	init_pipe(t_pipex *pipex);
 void	fork_start(t_pipex *pipex, char **env);

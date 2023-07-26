@@ -76,6 +76,15 @@ int	check_path(t_pipex *pipex)
 	return (-1);
 }
 
+int	check_cmd_is_path(t_pipex *pipex)
+{
+	if (!(ft_strncmp(pipex->cmd[0], "/", 1) == 0 || \
+	ft_strncmp(pipex->cmd[0], "./", 2) == 0 || \
+	ft_strncmp(pipex->cmd[0], "../", 3) == 0))
+		return (0);
+	return (1);
+}
+
 char	*where_command_in_path(t_pipex *pipex)
 {
 	int		i;
@@ -83,6 +92,8 @@ char	*where_command_in_path(t_pipex *pipex)
 	char	*path_temp2;
 
 	i = 0;
+	if (check_cmd_is_path(pipex))
+		return (pipex->cmd[0]);
 	while (pipex->env[i])
 	{
 		path_temp = ft_strjoin(pipex->env[i], "/");
@@ -98,18 +109,4 @@ char	*where_command_in_path(t_pipex *pipex)
 		i++;
 	}
 	return (NULL);
-}
-
-void	free_pipex(t_pipex *pipex)
-{
-	int	i;
-
-	i = -1;
-	while (pipex->cmd[++i])
-		free(pipex->cmd[i]);
-	i = -1;
-	while (pipex->env[++i])
-		free(pipex->env[i]);
-	free(pipex->cmd);
-	free(pipex->env);
 }

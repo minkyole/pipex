@@ -57,3 +57,13 @@ void	init_pipe(t_pipex *pipex)
 			error(0, NULL);
 	}
 }
+
+void	free_pipe(t_pipex *pipex)
+{
+	int	i;
+
+	i = -1;
+	while (++i < pipex->pipe_num)
+		free(pipex->fildes[i]);
+	free(pipex->fildes);
+}

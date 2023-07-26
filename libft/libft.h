@@ -86,7 +86,7 @@ long long		ft_atoi(const char *str);
 void			*ft_calloc(size_t count, size_t size);
 char			*ft_strdup(const char *s1);
 char			*ft_substr(char const *s, unsigned int start, size_t len);
-int				ft_strncmp(char *s1, char *s2, unsigned int n);
+int				ft_strncmp(char *s1, char *s2, size_t n);
 char			*ft_strjoin(char const *s1, char const *s2);
 char			*get_next_line(int fd);
 char			*get_next_line2(char **parr, t_gnl member, int fd);

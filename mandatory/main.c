@@ -13,6 +13,34 @@
 #include "pipex.h"
 #include "libft.h"
 #include <sys/wait.h>
+#include <fcntl.h>
+
+void	init_pipe(t_pipex *pipex, char **argv, char **env, int flag)
+{
+	if (flag == 1)
+	{
+		pipex->infile = open(argv[1], O_RDONLY);
+		if (pipex->infile == -1)
+			error(1, pipex);
+	}
+	else if (flag == 2)
+	{
+		pipex->outfile = open(argv[4], O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		if (pipex->outfile == -1)
+			error(4, pipex);
+	}
+	else
+	{
+		pipex->cmd1 = ft_split(argv[2], ' ');
+		if (pipex->cmd1 == NULL)
+			error(0, NULL);
+		pipex->cmd2 = ft_split(argv[3], ' ');
+		if (pipex->cmd2 == NULL)
+			error(0, NULL);
+		pipex->env = env;
+		pipex->argv = argv;
+	}
+}
 
 int	execve_start_cmd1(t_pipex *pipex, char **env)
 {

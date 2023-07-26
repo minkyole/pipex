@@ -6,7 +6,7 @@
 /*   By: minkyole <minkyole@student.42seoul.>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/07/22 22:46:50 by minkyole          #+#    #+#             */
-/*   Updated: 2023/07/22 22:46:52 by minkyole         ###   ########.fr       */
+/*   Updated: 2023/07/25 21:33:55 by minkyole         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,14 @@ void	here_doc_input(t_pipex *pipex)
 		ft_printf ("> ");
 		buf = get_next_line(STDIN);
 		if (buf == NULL)
-			exit(1);
+			break ;
 		if (ft_strncmp(pipex->argv[2], buf, \
 		(unsigned int)ft_strlen(pipex->argv[2])) == 0 && \
 		buf[ft_strlen(pipex->argv[2])] == '\n')
+		{
+			free(buf);
 			break ;
+		}
 		ft_putstr_fd(buf, pipex->fildes[0][WRITE]);
 		free(buf);
 	}
@@ -67,5 +70,6 @@ int	main(int argc, char **argv, char **env)
 	close_pipe(&pipex, -1);
 	while (wait(&pipex.stat_loc) != -1)
 		;
+	free_pipe(&pipex);
 	return (0);
 }

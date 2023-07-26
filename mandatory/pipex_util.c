@@ -12,7 +12,6 @@
 
 #include "libft.h"
 #include "pipex.h"
-#include <fcntl.h>
 #include <stdio.h>
 
 void	error(int flag, t_pipex *pipex)
@@ -29,33 +28,6 @@ void	error(int flag, t_pipex *pipex)
 		ft_putstr_fd(": ", STDERR);
 		perror (NULL);
 		exit (1);
-	}
-}
-
-void	init_pipe(t_pipex *pipex, char **argv, char **env, int flag)
-{
-	if (flag == 1)
-	{
-		pipex->infile = open(argv[1], O_RDONLY);
-		if (pipex->infile == -1)
-			error(1, pipex);
-	}
-	else if (flag == 2)
-	{
-		pipex->outfile = open(argv[4], O_WRONLY | O_CREAT | O_TRUNC, 0644);
-		if (pipex->outfile == -1)
-			error(4, pipex);
-	}
-	else
-	{
-		pipex->cmd1 = ft_split(argv[2], ' ');
-		if (pipex->cmd1 == NULL)
-			error(0, NULL);
-		pipex->cmd2 = ft_split(argv[3], ' ');
-		if (pipex->cmd2 == NULL)
-			error(0, NULL);
-		pipex->env = env;
-		pipex->argv = argv;
 	}
 }
 
@@ -79,6 +51,29 @@ int	check_path(t_pipex *pipex)
 	return (-1);
 }
 
+char	*check_cmd_is_path(t_pipex *pipex, int flag)
+{
+	if (flag == 1)
+	{
+		if (!(ft_strncmp(pipex->cmd1[0], "/", 1) == 0 || \
+		ft_strncmp(pipex->cmd1[0], "./", 2) == 0 || \
+		ft_strncmp(pipex->cmd1[0], "../", 3) == 0))
+			return (0);
+		else
+			return (pipex->cmd1[0]);
+	}
+	else
+	{
+		if (!(ft_strncmp(pipex->cmd2[0], "/", 1) == 0 || \
+		ft_strncmp(pipex->cmd2[0], "./", 2) == 0 || \
+		ft_strncmp(pipex->cmd2[0], "../", 3) == 0))
+			return (0);
+		else
+			return (pipex->cmd2[0]);
+	}
+	return (0);
+}
+
 char	*where_command_in_path(t_pipex *pipex, int flag)
 {
 	int		i;
@@ -86,6 +81,8 @@ char	*where_command_in_path(t_pipex *pipex, int flag)
 	char	*path_temp2;
 
 	i = 0;
+	if (check_cmd_is_path(pipex, flag) != NULL)
+		return (check_cmd_is_path(pipex, flag));
 	while (pipex->env[i])
 	{
 		path_temp = ft_strjoin(pipex->env[i], "/");
