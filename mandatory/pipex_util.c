@@ -53,23 +53,27 @@ int	check_path(t_pipex *pipex)
 
 char	*check_cmd_is_path(t_pipex *pipex, int flag)
 {
+	char	*cmd;
+
 	if (flag == 1)
-	{
-		if (!(ft_strncmp(pipex->cmd1[0], "/", 1) == 0 || \
-		ft_strncmp(pipex->cmd1[0], "./", 2) == 0 || \
-		ft_strncmp(pipex->cmd1[0], "../", 3) == 0))
-			return (0);
-		else
-			return (pipex->cmd1[0]);
-	}
+		cmd = pipex->cmd1[0];
+	else
+		cmd = pipex->cmd2[0];
+	if (!(ft_strncmp(cmd, "/", 1) == 0 || \
+	ft_strncmp(cmd, "./", 2) == 0 || \
+	ft_strncmp(cmd, "../", 3) == 0))
+		return (0);
 	else
 	{
-		if (!(ft_strncmp(pipex->cmd2[0], "/", 1) == 0 || \
-		ft_strncmp(pipex->cmd2[0], "./", 2) == 0 || \
-		ft_strncmp(pipex->cmd2[0], "../", 3) == 0))
-			return (0);
-		else
-			return (pipex->cmd2[0]);
+		if ((access(cmd, F_OK) != 0) || (access(cmd, X_OK) != 0))
+		{
+			ft_putstr_fd("pipex: ", STDERR);
+			ft_putstr_fd(cmd, STDERR);
+			ft_putstr_fd(": ", STDERR);
+			perror(NULL);
+			exit(1);
+		}
+		return (cmd);
 	}
 	return (0);
 }
