@@ -1,28 +1,65 @@
-# pipex
+<div align="center">
 
-> 42 Seoul · 셸 파이프라인을 직접 구현 (C)
+# 🔗 pipex
 
-`pipe`, `fork`, `dup2`, `execve`로 셸의 파이프와 리다이렉션을 재현합니다.
+**셸 파이프라인을 직접 만들어 보기**
 
-```bash
-./pipex infile "cmd1" "cmd2" outfile
-# 셸에서 아래와 같은 동작
-< infile cmd1 | cmd2 > outfile
+![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white)
+![Unix](https://img.shields.io/badge/Unix-555555?style=for-the-badge&logo=linux&logoColor=white)
+![42 Seoul](https://img.shields.io/badge/42_Seoul-000000?style=for-the-badge&logo=42&logoColor=white)
+
+*`pipe` · `fork` · `dup2` · `execve`*
+
+</div>
+
+---
+
+## 📖 소개
+
+셸의 파이프와 리다이렉션을 시스템 콜로 직접 재현합니다.
+
+<table>
+<tr><th>pipex</th><th>같은 동작의 셸 명령</th></tr>
+<tr>
+<td><code>./pipex infile "cmd1" "cmd2" outfile</code></td>
+<td><code>&lt; infile cmd1 | cmd2 &gt; outfile</code></td>
+</tr>
+<tr>
+<td><code>./pipex infile "c1" "c2" ... "cN" outfile</code></td>
+<td><code>&lt; infile c1 | c2 | ... | cN &gt; outfile</code></td>
+</tr>
+<tr>
+<td><code>./pipex here_doc LIMITER "cmd1" "cmd2" outfile</code></td>
+<td><code>cmd1 &lt;&lt; LIMITER | cmd2 &gt;&gt; outfile</code></td>
+</tr>
+</table>
+
+## 🔁 동작 원리
+
+```mermaid
+flowchart LR
+    IN[infile] -->|dup2 → stdin| C1[자식 1: cmd1]
+    C1 -->|stdout → pipe| P((pipe))
+    P -->|pipe → stdin| C2[자식 2: cmd2]
+    C2 -->|dup2 → stdout| OUT[outfile]
 ```
 
-## 주요 기능
+1. `pipe()`로 파이프 생성
+2. `fork()`로 명령마다 자식 프로세스 생성
+3. `dup2()`로 표준 입출력을 파일과 파이프에 연결
+4. `PATH`에서 실행 파일을 찾아 `execve()`
+5. 부모는 사용하지 않는 fd를 닫고 `wait()`로 자식 종료를 기다림
 
-### Mandatory
-- 명령어 2개를 파이프로 연결
-- `PATH` 환경 변수에서 실행 파일 경로 탐색
-- 파일과 명령 오류 처리
+## ✨ 주요 기능
 
-### Bonus
-- **여러 단계 파이프**: `./pipex infile "cmd1" "cmd2" ... "cmdN" outfile`
-- **here_doc**: `./pipex here_doc LIMITER "cmd1" "cmd2" outfile`
-  → `cmd1 << LIMITER | cmd2 >> outfile`
+| | Mandatory | Bonus |
+|:---:|:---:|:---:|
+| 명령 2개 파이프 | ✅ | ✅ |
+| 여러 단계 파이프 | | ✅ |
+| here_doc (`<<`, `>>`) | | ✅ |
+| `PATH` 탐색 · 오류 처리 | ✅ | ✅ |
 
-## 빌드 및 실행
+## 🚀 빌드 및 실행
 
 ```bash
 make          # mandatory
@@ -30,10 +67,11 @@ make bonus    # bonus
 ./pipex infile "ls -l" "wc -l" outfile
 ```
 
-## 구조
+## 🗂️ 구조
 
 ```
-mandatory/   main.c, pipex_util.c
-bonus/       main_bonus.c, fork.c, pipex_util*_bonus.c
-libft/       자체 C 표준 라이브러리 (+ ft_printf)
+pipex/
+├── mandatory/    main.c, pipex_util.c
+├── bonus/        main_bonus.c, fork.c, pipex_util*_bonus.c
+└── libft/        자체 C 표준 라이브러리 (+ ft_printf)
 ```
