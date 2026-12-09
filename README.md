@@ -37,6 +37,7 @@
 ## 🔁 동작 원리
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}} }%%
 flowchart LR
     IN[infile] -->|dup2 → stdin| C1[자식 1: cmd1]
     C1 -->|stdout → pipe| P((pipe))
