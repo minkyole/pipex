@@ -38,7 +38,7 @@
 
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": false}} }%%
-flowchart LR
+flowchart TD
     IN[infile] -->|dup2 → stdin| C1[자식 1: cmd1]
     C1 -->|stdout → pipe| P((pipe))
     P -->|pipe → stdin| C2[자식 2: cmd2]
