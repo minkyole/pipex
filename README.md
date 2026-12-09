@@ -19,7 +19,7 @@
 셸의 파이프와 리다이렉션을 시스템 콜로 직접 재현합니다.
 
 <table>
-<tr><th>pipex</th><th>같은 동작의 셸 명령</th></tr>
+<tr><th>pipex</th><th>같⁠은 동⁠작⁠의 셸 명⁠령</th></tr>
 <tr>
 <td><code>./pipex infile "cmd1" "cmd2" outfile</code></td>
 <td><code>&lt; infile cmd1 | cmd2 &gt; outfile</code></td>
@@ -55,10 +55,10 @@ flowchart TD
 
 | | Mandatory | Bonus |
 |:---:|:---:|:---:|
-| 명령 2개 파이프 | ✅ | ✅ |
-| 여러 단계 파이프 | | ✅ |
+| 명⁠령 2개 파⁠이⁠프 | ✅ | ✅ |
+| 여⁠러 단⁠계 파⁠이⁠프 | | ✅ |
 | here_doc (`<<`, `>>`) | | ✅ |
-| `PATH` 탐색 · 오류 처리 | ✅ | ✅ |
+| `PATH` 탐⁠색 · 오⁠류 처⁠리 | ✅ | ✅ |
 
 ## 🚀 빌드 및 실행
 
